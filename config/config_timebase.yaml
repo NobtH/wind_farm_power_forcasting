@@ -1,0 +1,38 @@
+data:
+  data_dir: data/turbine_data
+  turbines: [T01, T06, T07, T11]
+  target: Grd_Prod_Pwr_Avg
+  features:
+    - Prod_LatestAvg_TotActPwr
+    - Prod_LatestAvg_ActPwrGen1
+    - Grd_Prod_CurPhse1_Avg
+    - Grd_Prod_CurPhse3_Avg
+    - Grd_Prod_CurPhse2_Avg
+    - Grd_Prod_PsblePwr_Avg
+    - Gen_Phase1_Temp_Avg
+    - Gen_Phase2_Temp_Avg
+    - Gen_Phase3_Temp_Avg
+    - Amb_WindSpeed_Avg
+    - Amb_WindSpeed_Est_Avg
+  train_ratio: 0.70
+  val_ratio: 0.15
+
+model:
+  name: TimeBase
+  seg_len: 6        # segment / patch length P
+  n_basis: 8        # number of basis components R (R <= n_seg_in)
+  seq_len_factor: 4 # seq_len = seq_len_factor × pred_len (dynamic per horizon)
+
+training:
+  lr: 1.0e-3
+  batch_size: 32
+  epochs: 10
+  patience: 3
+  lambda_orth: 0.1  # weight of orthogonal regularisation loss
+  pred_lens: [36, 720]
+  pred_min_kw: 0.0
+  pred_max_kw: 2000.0
+
+paths:
+  results_dir: results
+  models_dir: models

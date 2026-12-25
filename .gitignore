@@ -1,0 +1,24 @@
+# data, weights and results stay on the local machine
+/data/
+/fixed/data/
+/fixed/results/
+/results/
+/checkpoints/
+/notebooks/results/
+/notebooks/results_csv/
+/notebooks/results_sumery/
+/src/results/
+/src/results_accuracy_first/
+*.pt
+*.pkl
+*.npz
+*.xlsx
+
+# manuscript (unpublished)
+*.docx
+~$*
+
+__pycache__/
+.ipynb_checkpoints/
+.vscode/
+/tmp*

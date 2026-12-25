@@ -1,0 +1,42 @@
+data:
+  data_dir: data/turbine_data
+  turbines: [T01, T06, T07, T11]
+  target: Grd_Prod_Pwr_Avg
+  features:
+    - Amb_WindSpeed_Avg
+    - Amb_WindSpeed_Std
+    - Amb_WindSpeed_Est_Avg
+    - Amb_WindDir_Relative_Avg
+    - Amb_Temp_Avg
+    - Spin_Temp_Avg
+    - Rtr_RPM_Avg
+    - Gen_RPM_Avg
+    - Blds_PitchAngle_Avg
+    - Gen_Bear_Temp_Avg
+    - Gen_Phase1_Temp_Avg
+    - Gen_Phase2_Temp_Avg
+    - Gen_Phase3_Temp_Avg
+  train_ratio: 0.70
+  val_ratio: 0.15
+
+model:
+  name: PMDformer
+  seq_len: 720
+  patch_len: 24   # patch / segment length S
+  d_model: 128    # embedding dimension d
+  n_heads: 8      # attention heads
+  n_tra: 2        # number of stacked TRA layers
+  dropout: 0.1
+
+training:
+  lr: 1.0e-4
+  batch_size: 32
+  epochs: 10
+  patience: 3
+  pred_lens: [96, 192, 336, 720]
+  pred_min_kw: 0.0
+  pred_max_kw: 2000.0
+
+paths:
+  results_dir: results
+  models_dir: models
